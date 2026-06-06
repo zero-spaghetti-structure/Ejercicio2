@@ -12,16 +12,26 @@ print("""*** MENU PRINCIPAL ***
 5.- Salir""")
 
 cupos_max = 75
-cupos_disp = 75
+cupos_disponibles = 75
 historial = []
 
 while True:    
     opcion = input("Seleccione una opción: ")
 
     if opcion == "1":
-        pass
+        print(f"Cupos disponibles: {cupos_disponibles}")
     elif opcion == "2":
-        pass
+        try:
+            cantidad = int(input("Ingrese la cantoidad de matriculas a reservar: "))
+            if cantidad < 0:
+                print("Ingrese un numero entero positivo")
+                break
+            elif cantidad > 0 and cantidad <= cupos_disponibles:
+                cupos_disponibles -= cantidad
+                historial.append(cantidad)
+                print("Reserva realizada exitosamente")    
+        except ValueError:
+            print("Ingrese un numero entero positivo")            
     elif opcion == "3":
         pass
     elif opcion == "4":
@@ -31,4 +41,3 @@ while True:
     else:
         print("Opción no válida, por favor seleccione una opción del menú.")
         break
-                
