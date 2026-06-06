@@ -33,7 +33,19 @@ while True:
         except ValueError:
             print("Ingrese un numero entero positivo")            
     elif opcion == "3":
-        pass
+        try:
+            cantidad_cancelar = int(input("Ingrese la cantidad de matricula a cancelar: "))
+            reservvados = cupos_max - cupos_disponibles
+            if cantidad_cancelar < 0:
+                print("Ingrese un numero entero positivo")
+                break
+            elif cantidad_cancelar > 0 and cantidad_cancelar <= reservvados:
+                cupos_disponibles += cantidad_cancelar
+                historial.append(-cantidad_cancelar)
+                print("Reserva cancelada exitosamente")
+        except ValueError:
+            print("Ingrese un numero entero positivo")
+            break
     elif opcion == "4":
         pass
     elif opcion == "5":
