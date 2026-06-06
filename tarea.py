@@ -47,9 +47,16 @@ while True:
             print("Ingrese un numero entero positivo")
             break
     elif opcion == "4":
-        pass
+        total = 0 
+        for i in range(len(historial)):
+            movimientos = historial[i]
+            if movimientos >0:
+                total = total + movimientos
+            else:
+                total = total - movimientos
+                print(f"Reservas activas actuales: {total}")
     elif opcion == "5":
         print("Gracias por utilizar nuestro software, hasta la próxima")
+        break
     else:
         print("Opción no válida, por favor seleccione una opción del menú.")
-        break
